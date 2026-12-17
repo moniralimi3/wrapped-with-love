@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A gift product offered by MAYARA",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the gift product"
+        },
+        "price": {
+          "type": "number",
+          "description": "Product price in BDT (excluding delivery charge)"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200,
+          "description": "Detailed gift description"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Product category"
+        },
+        "occasion": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Recommended gift occasions"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Relative or HTTPS URL for the product image"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the product is highlighted on the homepage"
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is currently accepting pre-orders"
+        },
+        "prepTime": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Preparation timeframe after order confirmation"
+        },
+        "includes": {
+          "type": "array",
+          "description": "List of items included inside the gift (max 12)"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering index"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "price",
+        "description",
+        "category",
+        "occasion",
+        "imageUrl",
+        "featured",
+        "inStock",
+        "prepTime",
+        "includes",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer gift pre-order submitted through MAYARA checkout",
+      "type": "object",
+      "properties": {
+        "orderReference": {
+          "type": "string",
+          "pattern": "^MYR-[A-Z0-9]{6,10}$",
+          "minLength": 10,
+          "maxLength": 14,
+          "description": "Unique human-readable order reference"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name"
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$",
+          "minLength": 11,
+          "maxLength": 15,
+          "description": "Bangladesh mobile phone number"
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "description": "Full delivery street address, area, and city"
+        },
+        "deliveryZone": {
+          "type": "string",
+          "enum": ["inside_dhaka", "suburban_dhaka", "outside_dhaka"],
+          "description": "Delivery zone determining separate delivery charge"
+        },
+        "deliveryCharge": {
+          "type": "number",
+          "description": "Separate delivery charge in BDT"
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered product line items (1 to 20 items)"
+        },
+        "primaryProductName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Primary ordered product label for quick display"
+        },
+        "totalQuantity": {
+          "type": "number",
+          "description": "Total item quantity across the order"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Sum of product prices times quantities (excluding delivery)"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Subtotal plus separate delivery charge"
+        },
+        "personalizedMessage": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Personalized message card note"
+        },
+        "additionalInstructions": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional delivery or wrapping instructions"
+        },
+        "freeCardEligible": {
+          "type": "boolean",
+          "description": "Whether the order requested the First 15 Confirmed Orders free card offer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Cancelled"],
+          "description": "Order fulfillment status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "orderReference",
+        "fullName",
+        "phone",
+        "deliveryAddress",
+        "deliveryZone",
+        "deliveryCharge",
+        "items",
+        "primaryProductName",
+        "totalQuantity",
+        "subtotal",
+        "totalAmount",
+        "personalizedMessage",
+        "additionalInstructions",
+        "freeCardEligible",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry submitted on the Contact Us page",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 25
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Reviewed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fullName",
+        "phone",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration managed by admin",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 25,
+          "description": "Configurable WhatsApp business number or placeholder"
+        },
+        "confirmedCampaignCount": {
+          "type": "number",
+          "description": "Count of confirmed orders toward the First 15 offer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["whatsappNumber", "confirmedCampaignCount", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized MAYARA administrator record",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog of MAYARA gift products; admin-only writes"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer gift orders; public create with strict validation, admin-only read/update/delete"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Contact Us inquiries; public create with strict validation, admin-only read/update/delete"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront settings (e.g. whatsappNumber); public get, admin-only write"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrator UIDs"
+    }
+  }
+}

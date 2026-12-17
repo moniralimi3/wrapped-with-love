@@ -1,0 +1,6 @@
+{
+  "name": "MAYARA",
+  "description": "Make Every Moment Special. Online gift boutique in Bangladesh offering thoughtful made-after-order gifts, chocolate surprise boxes, friend hampers, and teddy balloon surprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
